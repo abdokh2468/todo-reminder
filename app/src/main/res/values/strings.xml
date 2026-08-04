@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">To-Do Reminder</string>
+    <string name="edit_task_title">Task</string>
+    <string name="channel_name">Task reminders</string>
+    <string name="channel_description">Notifications for to-do items and deadlines</string>
+    <string name="notif_body_with_deadline">Deadline reminder</string>
+    <string name="action_mark_done">Mark done</string>
+    <string name="action_snooze_10">Snooze 10 min</string>
+    <string name="empty_state">No tasks yet. Tap + to add one.</string>
+    <string name="label_title">Title</string>
+    <string name="label_description">Description (optional)</string>
+    <string name="label_has_deadline">This task has a deadline</string>
+    <string name="label_pick_deadline">Pick deadline date &amp; time</string>
+    <string name="label_reminder">Remind me about this</string>
+    <string name="label_pick_reminder">Pick reminder date &amp; time</string>
+    <string name="label_repeat">Keep reminding me until done</string>
+    <string name="label_save">Save</string>
+    <string name="label_delete">Delete task</string>
+</resources>
