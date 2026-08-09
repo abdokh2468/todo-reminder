@@ -1,14 +1,11 @@
 package com.adhd.todoreminder.ui
 
 import android.graphics.Paint
-import android.graphics.drawable.GradientDrawable
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.adhd.todoreminder.R
 import com.adhd.todoreminder.data.Task
 import com.adhd.todoreminder.databinding.ItemTaskBinding
 import java.text.SimpleDateFormat
@@ -54,21 +51,6 @@ class TaskAdapter(
                 if (task.reminderEnabled) android.view.View.VISIBLE else android.view.View.GONE
             binding.iconRepeat.visibility =
                 if (task.isRepeating) android.view.View.VISIBLE else android.view.View.GONE
-
-            val priorityColorRes = when (task.priority) {
-                0 -> R.color.priority_low
-                2 -> R.color.priority_high
-                else -> R.color.priority_medium
-            }
-            val dotColor = ContextCompat.getColor(binding.root.context, priorityColorRes)
-            (binding.priorityDot.background.mutate() as GradientDrawable).setColor(dotColor)
-
-            if (task.category.isNotBlank()) {
-                binding.textCategory.visibility = android.view.View.VISIBLE
-                binding.textCategory.text = task.category
-            } else {
-                binding.textCategory.visibility = android.view.View.GONE
-            }
 
             binding.checkboxDone.setOnCheckedChangeListener { _, isChecked ->
                 onCheckedChanged(task, isChecked)

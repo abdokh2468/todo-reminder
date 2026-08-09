@@ -73,32 +73,4 @@ object NotificationHelper {
         val manager = context.getSystemService(NotificationManager::class.java)
         manager.notify(task.id.toInt(), notification)
     }
-
-    const val SUMMARY_NOTIFICATION_ID = 999999
-
-    fun showDailySummary(context: Context, dueToday: List<Task>) {
-        createChannel(context)
-
-        val contentText = if (dueToday.isEmpty()) {
-            "Nothing due today — clear day."
-        } else {
-            "${dueToday.size} task${if (dueToday.size == 1) "" else "s"} due today"
-        }
-
-        val style = NotificationCompat.InboxStyle()
-        dueToday.take(6).forEach { style.addLine(it.title) }
-        if (dueToday.size > 6) style.setSummaryText("+${dueToday.size - 6} more")
-
-        val builder = NotificationCompat.Builder(context, CHANNEL_ID)
-            .setSmallIcon(android.R.drawable.ic_menu_agenda)
-            .setContentTitle("Today's tasks")
-            .setContentText(contentText)
-            .setPriority(NotificationCompat.PRIORITY_DEFAULT)
-            .setAutoCancel(true)
-
-        if (dueToday.isNotEmpty()) builder.setStyle(style)
-
-        val manager = context.getSystemService(NotificationManager::class.java)
-        manager.notify(SUMMARY_NOTIFICATION_ID, builder.build())
-    }
 }

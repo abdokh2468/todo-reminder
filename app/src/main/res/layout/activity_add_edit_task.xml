@@ -32,31 +32,6 @@
                 android:minLines="2" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <com.google.android.material.textfield.TextInputLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:hint="Category (optional, e.g. Work, Personal)">
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/editCategory"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
-        </com.google.android.material.textfield.TextInputLayout>
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="Priority"
-            android:textSize="13sp"
-            android:textStyle="bold"
-            android:textColor="@color/text_secondary" />
-        <Spinner
-            android:id="@+id/spinnerPriority"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp" />
-
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"

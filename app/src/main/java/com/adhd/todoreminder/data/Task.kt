@@ -30,21 +30,5 @@ data class Task(
     val isRepeating: Boolean = false,
     val repeatIntervalMinutes: Long? = null,
 
-    val category: String = "",
-    /** 0 = low, 1 = medium, 2 = high */
-    val priority: Int = 1,
-
     val createdAt: Long = System.currentTimeMillis()
 )
-
-object Priority {
-    const val LOW = 0
-    const val MEDIUM = 1
-    const val HIGH = 2
-
-    fun label(value: Int): String = when (value) {
-        LOW -> "Low"
-        HIGH -> "High"
-        else -> "Medium"
-    }
-}

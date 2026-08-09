@@ -6,11 +6,8 @@ import androidx.room.*
 @Dao
 interface TaskDao {
 
-    @Query("SELECT * FROM tasks ORDER BY isDone ASC, priority DESC, hasDeadline DESC, deadlineAt ASC, createdAt DESC")
+    @Query("SELECT * FROM tasks ORDER BY isDone ASC, hasDeadline DESC, deadlineAt ASC, createdAt DESC")
     fun getAllTasks(): LiveData<List<Task>>
-
-    @Query("SELECT * FROM tasks WHERE isDone = 0 AND hasDeadline = 1 AND deadlineAt BETWEEN :startOfDay AND :endOfDay ORDER BY priority DESC, deadlineAt ASC")
-    suspend fun getTasksDueBetween(startOfDay: Long, endOfDay: Long): List<Task>
 
     @Query("SELECT * FROM tasks WHERE id = :id")
     suspend fun getTaskById(id: Long): Task?
