@@ -78,12 +78,20 @@ class AddEditTaskActivity : AppCompatActivity() {
         )
         binding.spinnerRepeatInterval.setSelection(selectedRepeatIndex)
 
+        binding.spinnerPriority.adapter = ArrayAdapter(
+            this, android.R.layout.simple_spinner_dropdown_item, listOf("Low", "Medium", "High")
+        )
+        binding.spinnerPriority.setSelection(1) // default: Medium
+
         binding.buttonSave.setOnClickListener { saveTask() }
     }
 
     private fun populateFields(task: Task) {
         binding.editTitle.setText(task.title)
         binding.editDescription.setText(task.description)
+
+        binding.editCategory.setText(task.category)
+        binding.spinnerPriority.setSelection(task.priority)
 
         binding.switchDeadline.isChecked = task.hasDeadline
         task.deadlineAt?.let {
@@ -179,6 +187,8 @@ class AddEditTaskActivity : AppCompatActivity() {
             firstReminderAt = if (reminderEnabled) reminderCal!!.timeInMillis else null,
             isRepeating = isRepeating,
             repeatIntervalMinutes = intervalMinutes,
+            category = binding.editCategory.text.toString().trim(),
+            priority = binding.spinnerPriority.selectedItemPosition,
             createdAt = editingTask?.createdAt ?: System.currentTimeMillis()
         )
 

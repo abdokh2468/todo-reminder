@@ -1,0 +1,15 @@
+<resources>
+    <color name="purple_500">#B49CE0</color>
+    <color name="purple_700">#8C6FD1</color>
+    <color name="teal_200">#03DAC5</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="background_light">#15161B</color>
+    <color name="text_secondary">#A6A9B4</color>
+    <color name="surface">#1F2128</color>
+    <color name="line">#33353D</color>
+    <color name="priority_high">#E5766B</color>
+    <color name="priority_medium">#E0955F</color>
+    <color name="priority_low">#6FBF98</color>
+    <color name="category_chip_bg">#2B2D35</color>
+</resources>

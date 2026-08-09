@@ -73,4 +73,44 @@ class AlarmScheduler(private val context: Context) {
         )
         alarmManager.cancel(pendingIntent)
     }
+
+    companion object {
+        // Fixed, out-of-range request code so it never collides with a real task id.
+        private const val SUMMARY_REQUEST_CODE = -100
+    }
+
+    private fun summaryPendingIntent(): PendingIntent {
+        val intent = Intent(context, DailySummaryReceiver::class.java)
+        return PendingIntent.getBroadcast(
+            context, SUMMARY_REQUEST_CODE, intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+    }
+
+    /** Schedules (or reschedules) the daily summary for the next occurrence of hour:minute. */
+    fun scheduleDailySummary(hour: Int, minute: Int) {
+        val now = java.util.Calendar.getInstance()
+        val trigger = java.util.Calendar.getInstance().apply {
+            set(java.util.Calendar.HOUR_OF_DAY, hour)
+            set(java.util.Calendar.MINUTE, minute)
+            set(java.util.Calendar.SECOND, 0)
+            set(java.util.Calendar.MILLISECOND, 0)
+        }
+        if (trigger.timeInMillis <= now.timeInMillis) {
+            trigger.add(java.util.Calendar.DAY_OF_YEAR, 1)
+        }
+
+        val pendingIntent = summaryPendingIntent()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !alarmManager.canScheduleExactAlarms()) {
+            alarmManager.set(AlarmManager.RTC_WAKEUP, trigger.timeInMillis, pendingIntent)
+            return
+        }
+        alarmManager.setExactAndAllowWhileIdle(
+            AlarmManager.RTC_WAKEUP, trigger.timeInMillis, pendingIntent
+        )
+    }
+
+    fun cancelDailySummary() {
+        alarmManager.cancel(summaryPendingIntent())
+    }
 }

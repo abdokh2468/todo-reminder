@@ -2,7 +2,8 @@
 
 A native Kotlin to-do list app. Each task can optionally have a deadline, a
 reminder notification, and a repeat interval that keeps nagging you until
-you mark the task done.
+you mark the task done. Also supports dark/light/system theme, categories,
+priority levels, and a daily "what's due today" summary notification.
 
 ## Opening the project
 
@@ -37,6 +38,22 @@ you mark the task done.
 - If your phone restarts, `BootReceiver` re-reads every task with an
   active reminder and re-arms its alarm (Android clears all scheduled
   alarms on reboot, so this step is required).
+
+## What's new in this update
+
+- **Dark theme** — tap the gear icon on the main screen → choose Match
+  system / Light / Dark. Applies instantly.
+- **Categories** — free-text tag on each task (e.g. "Work", "Personal"),
+  shown as a small chip on the task row.
+- **Priority** — Low / Medium / High per task, shown as a colored dot;
+  the list sorts higher-priority tasks first.
+- **Daily summary** — in Settings, turn on "Daily summary of what's due"
+  and pick a time. Every day at that time you'll get one notification
+  listing everything due that day.
+
+Note: this update changes the database schema (new columns for category
+and priority), so on first launch after updating, any tasks you'd already
+added will be cleared. Nothing to do about that — just re-add them once.
 
 ## Project structure
 

@@ -60,6 +60,10 @@ class MainActivity : AppCompatActivity() {
             startActivity(Intent(this, AddEditTaskActivity::class.java))
         }
 
+        binding.buttonSettings.setOnClickListener {
+            startActivity(Intent(this, SettingsActivity::class.java))
+        }
+
         requestNotificationPermissionIfNeeded()
         checkExactAlarmPermission()
     }
